@@ -9,6 +9,20 @@ const display = document.getElementById('display');
 const previousOpDisplay = document.getElementById('previous-op');
 const historyList = document.getElementById('history-list');
 
+// Sidebar logic
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('toggle-history');
+const closeBtn = document.getElementById('close-sidebar');
+const overlay = document.getElementById('overlay');
+
+function toggleSidebar() {
+    sidebar.classList.toggle('open');
+}
+
+if (toggleBtn) toggleBtn.addEventListener('click', toggleSidebar);
+if (closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+if (overlay) overlay.addEventListener('click', toggleSidebar);
+
 // Helper to update display
 function updateDisplay() {
     display.textContent = currentInput;
@@ -19,6 +33,7 @@ function updateDisplay() {
             case 'subtract': opSymbol = '−'; break;
             case 'multiply': opSymbol = '×'; break;
             case 'divide': opSymbol = '÷'; break;
+            case 'percent': opSymbol = '%'; break;
         }
         previousOpDisplay.textContent = `${previousInput} ${opSymbol}`;
     } else {
@@ -101,6 +116,10 @@ function calculate() {
             case 'divide':
                 result = Calculator.divide(a, b);
                 opSymbol = '÷';
+                break;
+            case 'percent':
+                result = a * (b / 100);
+                opSymbol = '% of';
                 break;
             default:
                 return;

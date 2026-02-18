@@ -37,25 +37,82 @@
         .custom-scrollbar::-webkit-scrollbar { width: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(19, 127, 236, 0.2); border-radius: 10px; }
+        
+        /* Mobile-first sidebar: hidden by default, slides over content on mobile */
+        #sidebar {
+            position: fixed;
+            left: -320px;
+            top: 0;
+            bottom: 0;
+            width: 320px;
+            z-index: 50;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        #sidebar.open {
+            left: 0;
+        }
+
+        /* Large screen: static sidebar */
+        @media (min-width: 1024px) {
+            #sidebar {
+                position: static;
+                left: 0;
+                width: 320px;
+            }
+            #toggle-history {
+                display: none;
+            }
+        }
+        
+        /* Overlay for mobile when sidebar is open */
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 40;
+            backdrop-filter: blur(2px);
+        }
+        #sidebar.open + main #overlay {
+            display: block;
+        }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 min-h-screen flex">
-    <aside class="w-80 border-r border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm flex flex-col h-screen">
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 min-h-screen flex overflow-hidden">
+    <aside id="sidebar" class="border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col h-screen shadow-xl lg:shadow-none">
         <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <span class="material-icons-outlined text-primary">history</span>
                 <h2 class="font-semibold text-lg">History</h2>
             </div>
-            <button id="clear-history" class="text-xs font-medium text-primary hover:bg-primary/10 px-2 py-1 rounded transition-colors">
-                Clear All
-            </button>
+            <div class="flex gap-2">
+                <button id="clear-history" class="text-xs font-medium text-primary hover:bg-primary/10 px-2 py-1 rounded transition-colors">
+                    Clear All
+                </button>
+                <button id="close-sidebar" class="lg:hidden text-slate-400 hover:text-slate-600">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
         </div>
         <div id="history-list" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
             <!-- Dynamic History Items -->
         </div>
     </aside>
-    <main class="flex-1 flex items-center justify-center p-8">
-        <div class="w-full max-w-lg">
+
+    <main class="flex-1 relative flex items-center justify-center p-4 md:p-8">
+        <div id="overlay" class="lg:hidden"></div>
+        
+        <div class="w-full max-w-lg z-10">
+            <!-- Header for mobile -->
+            <div class="flex justify-between items-center mb-6 lg:hidden">
+                <button id="toggle-history" class="p-2 rounded-xl bg-white dark:bg-slate-800 shadow-md text-primary">
+                    <span class="material-icons-outlined">history</span>
+                </button>
+                <h1 class="text-lg font-semibold">Calculator</h1>
+                <div class="w-10"></div> <!-- spacer -->
+            </div>
+
             <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-none border border-slate-200/60 dark:border-slate-800 overflow-hidden">
                 <div class="p-8 pb-4 text-right">
                     <div id="previous-op" class="h-8 text-slate-400 dark:text-slate-500 text-xl font-light tracking-wide overflow-hidden whitespace-nowrap"></div>
@@ -91,9 +148,25 @@
                     </div>
                 </div>
             </div>
+            
+            <div class="mt-8 flex justify-between items-center px-4">
+                <div class="flex items-center gap-4">
+                    <button class="text-slate-400 hover:text-primary transition-colors">
+                        <span class="material-icons-outlined">settings</span>
+                    </button>
+                    <button class="text-slate-400 hover:text-primary transition-colors">
+                        <span class="material-icons-outlined">help_outline</span>
+                    </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    <span class="text-xs font-medium text-slate-500">System Ready</span>
+                </div>
+            </div>
         </div>
-    </aside>
-    <div class="fixed bottom-6 right-6">
+    </main>
+    
+    <div class="fixed bottom-6 right-6 z-50">
         <button class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary transition-all active:scale-90" onclick="document.documentElement.classList.toggle('dark')">
             <span class="material-icons-outlined">dark_mode</span>
         </button>
