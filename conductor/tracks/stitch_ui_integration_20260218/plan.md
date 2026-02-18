@@ -1,6 +1,6 @@
 # Implementation Plan: Stitch UI Integration
 
-## Phase 1: Asset Preparation
+## Phase 1: Asset Preparation [checkpoint: 26ef7c7]
 - [x] Task: Extract Stitch HTML/CSS
     - [ ] Fetch the raw code for the 'Professional Blue Accent Calculator' screen.
     - [ ] Clean and prepare the code for local integration.
