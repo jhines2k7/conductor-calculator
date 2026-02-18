@@ -15,7 +15,7 @@
 - [~] Task: Conductor - User Manual Verification 'UI Overhaul' (Protocol in workflow.md)
 
 ## Phase 3: Logic Re-wiring
-- [ ] Task: Adapt ui.js to New Structure
+- [x] Task: Adapt ui.js to New Structure (3756246)
     - [ ] Update selectors if necessary to match the new Stitch DOM.
     - [ ] Verify arithmetic and history functionality.
-- [ ] Task: Conductor - User Manual Verification 'Final Integration' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Final Integration' (Protocol in workflow.md)
