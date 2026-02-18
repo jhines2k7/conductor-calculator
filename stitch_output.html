@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Professional Blue Accent Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(19, 127, 236, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 min-h-screen flex">
+<!-- Sidebar: Recent History -->
+<aside class="w-80 border-r border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm flex flex-col h-screen">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-icons-outlined text-primary">history</span>
+<h2 class="font-semibold text-lg">History</h2>
+</div>
+<button class="text-xs font-medium text-primary hover:bg-primary/10 px-2 py-1 rounded transition-colors">
+                Clear All
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
+<!-- History Item -->
+<div class="group p-3 rounded-lg hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all cursor-pointer">
+<div class="text-xs text-slate-400 dark:text-slate-500 mb-1">10:45 AM</div>
+<div class="text-sm text-slate-500 dark:text-slate-400">1,240 * 0.15</div>
+<div class="text-lg font-semibold text-slate-800 dark:text-slate-100">= 186</div>
+</div>
+<div class="group p-3 rounded-lg hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all cursor-pointer">
+<div class="text-xs text-slate-400 dark:text-slate-500 mb-1">10:42 AM</div>
+<div class="text-sm text-slate-500 dark:text-slate-400">45,000 / 12</div>
+<div class="text-lg font-semibold text-slate-800 dark:text-slate-100">= 3,750</div>
+</div>
+<div class="group p-3 rounded-lg hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all cursor-pointer">
+<div class="text-xs text-slate-400 dark:text-slate-500 mb-1">09:15 AM</div>
+<div class="text-sm text-slate-500 dark:text-slate-400">589 + 1,200 + 45</div>
+<div class="text-lg font-semibold text-slate-800 dark:text-slate-100">= 1,834</div>
+</div>
+<div class="group p-3 rounded-lg hover:bg-white dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all cursor-pointer">
+<div class="text-xs text-slate-400 dark:text-slate-500 mb-1">Yesterday</div>
+<div class="text-sm text-slate-500 dark:text-slate-400">(450 * 2) + 10%</div>
+<div class="text-lg font-semibold text-slate-800 dark:text-slate-100">= 990</div>
+</div>
+</div>
+<div class="p-6 mt-auto">
+<div class="bg-primary/5 rounded-xl p-4 border border-primary/10">
+<p class="text-xs font-medium text-primary uppercase tracking-wider mb-2">Pro Tip</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Use your keyboard for faster calculations. Press <kbd class="px-1 py-0.5 bg-slate-200 dark:bg-slate-700 rounded">Enter</kbd> to get results instantly.
+                </p>
+</div>
+</div>
+</aside>
+<!-- Main Calculator Area -->
+<main class="flex-1 flex items-center justify-center p-8">
+<div class="w-full max-w-lg">
+<div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-none border border-slate-200/60 dark:border-slate-800 overflow-hidden">
+<!-- Display Area -->
+<div class="p-8 pb-4 text-right">
+<div class="h-8 text-slate-400 dark:text-slate-500 text-xl font-light tracking-wide overflow-hidden whitespace-nowrap">
+                        1,500 + 250 * 4
+                    </div>
+<div class="text-6xl font-bold text-slate-800 dark:text-white mt-2 tracking-tight overflow-hidden whitespace-nowrap">
+                        2,500
+                    </div>
+</div>
+<!-- Calculator Body -->
+<div class="p-8 pt-4">
+<div class="calculator-grid">
+<!-- Row 1: Utilities & Operator -->
+<button class="h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">AC</button>
+<button class="h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-icons-outlined">backspace</span>
+</button>
+<button class="h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">%</button>
+<button class="h-16 rounded-2xl bg-primary/10 text-primary font-bold text-2xl hover:bg-primary/20 transition-colors">÷</button>
+<!-- Row 2: Numbers & Operator -->
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">7</button>
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">8</button>
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">9</button>
+<button class="h-16 rounded-2xl bg-primary/10 text-primary font-bold text-2xl hover:bg-primary/20 transition-colors">×</button>
+<!-- Row 3: Numbers & Operator -->
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">4</button>
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">5</button>
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">6</button>
+<button class="h-16 rounded-2xl bg-primary/10 text-primary font-bold text-2xl hover:bg-primary/20 transition-colors">−</button>
+<!-- Row 4: Numbers & Operator -->
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">1</button>
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">2</button>
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">3</button>
+<button class="h-16 rounded-2xl bg-primary/10 text-primary font-bold text-2xl hover:bg-primary/20 transition-colors">+</button>
+<!-- Row 5: Large Zero, Point, Equal -->
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">0</button>
+<button class="h-16 rounded-2xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xl font-medium border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-slate-50 transition-all shadow-sm">.</button>
+<button class="h-16 col-span-2 rounded-2xl bg-primary text-white font-bold text-2xl hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all active:scale-95">=</button>
+</div>
+</div>
+<!-- Bottom Info -->
+<div class="px-8 pb-6 text-center">
+<p class="text-[10px] text-slate-400 dark:text-slate-600 uppercase tracking-[0.2em] font-medium">Precision Engine v2.4.0</p>
+</div>
+</div>
+<!-- Contextual Footer -->
+<div class="mt-8 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-outlined">settings</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-outlined">help_outline</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-medium text-slate-500">System Ready</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Theme Toggle -->
+<div class="fixed bottom-6 right-6">
+<button class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary transition-all active:scale-90" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined">dark_mode</span>
+</button>
+</div>
+</body></html>
