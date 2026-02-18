@@ -6,7 +6,7 @@
     - [ ] Clean and prepare the code for local integration.
 - [~] Task: Conductor - User Manual Verification 'Asset Prep' (Protocol in workflow.md)
 
-## Phase 2: UI Overhaul
+## Phase 2: UI Overhaul [checkpoint: 6aaa736]
 - [x] Task: Update index.html and style.css (6b3ec98)
     - [ ] Replace existing scaffolding with Stitch design.
     - [ ] Ensure all necessary button IDs and data-attributes match existing logic.
