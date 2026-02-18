@@ -1,0 +1,8 @@
+{
+  "track_id": "fix_mobile_layout_20260218",
+  "type": "bug",
+  "status": "new",
+  "created_at": "2026-02-18T03:21:09Z",
+  "updated_at": "2026-02-18T03:21:09Z",
+  "description": "Fix mobile layout where the sidebar squishes the calculator UI."
+}

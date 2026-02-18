@@ -12,5 +12,3 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Fix mobile layout and responsiveness.**
-  *Link: [./tracks/fix_mobile_layout_20260218/](./tracks/fix_mobile_layout_20260218/)*
