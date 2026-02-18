@@ -10,6 +10,6 @@
 - [x] Task: Scaffold HTML/CSS (4298c38)
     - [ ] Create basic responsive grid for calculator
     - [ ] Implement minimalist styling
-- [ ] Task: Wire Logic to UI
+- [x] Task: Wire Logic to UI (37b758b)
     - [ ] Handle button clicks and display updates
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: UI' (Protocol in workflow.md)
