@@ -12,7 +12,7 @@
     - [ ] Ensure all necessary button IDs and data-attributes match existing logic.
 - [x] Task: Verify Visual Integration (15e531b)
     - [ ] Check layout on desktop and mobile.
-- [ ] Task: Conductor - User Manual Verification 'UI Overhaul' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'UI Overhaul' (Protocol in workflow.md)
 
 ## Phase 3: Logic Re-wiring
 - [ ] Task: Adapt ui.js to New Structure
