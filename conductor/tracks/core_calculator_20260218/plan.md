@@ -1,7 +1,7 @@
 # Implementation Plan: Core Calculator
 
 ## Phase 1: Logic and Testing
-- [ ] Task: Implement Arithmetic Engine
+- [x] Task: Implement Arithmetic Engine (0f65cdc)
     - [ ] Write unit tests for basic operations (Jest)
     - [ ] Implement addition, subtraction, multiplication, division
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Logic' (Protocol in workflow.md)
