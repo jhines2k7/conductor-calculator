@@ -1,0 +1,8 @@
+{
+  "track_id": "core_calculator_20260218",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-02-18T01:05:07Z",
+  "updated_at": "2026-02-18T01:05:07Z",
+  "description": "Build the core arithmetic engine and basic Web UI for the calculator."
+}
