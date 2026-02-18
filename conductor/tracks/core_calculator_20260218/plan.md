@@ -1,0 +1,15 @@
+# Implementation Plan: Core Calculator
+
+## Phase 1: Logic and Testing
+- [ ] Task: Implement Arithmetic Engine
+    - [ ] Write unit tests for basic operations (Jest)
+    - [ ] Implement addition, subtraction, multiplication, division
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Logic' (Protocol in workflow.md)
+
+## Phase 2: Web Interface
+- [ ] Task: Scaffold HTML/CSS
+    - [ ] Create basic responsive grid for calculator
+    - [ ] Implement minimalist styling
+- [ ] Task: Wire Logic to UI
+    - [ ] Handle button clicks and display updates
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: UI' (Protocol in workflow.md)
