@@ -4,3 +4,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
+
+---
+
+- [ ] **Track: Implement modern web UI from Stitch design.**
+  *Link: [./tracks/stitch_ui_integration_20260218/](./tracks/stitch_ui_integration_20260218/)*
