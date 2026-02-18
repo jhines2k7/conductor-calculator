@@ -14,8 +14,8 @@
     - [ ] Check layout on desktop and mobile.
 - [~] Task: Conductor - User Manual Verification 'UI Overhaul' (Protocol in workflow.md)
 
-## Phase 3: Logic Re-wiring
+## Phase 3: Logic Re-wiring [checkpoint: f7d13bb]
 - [x] Task: Adapt ui.js to New Structure (3756246)
     - [ ] Update selectors if necessary to match the new Stitch DOM.
     - [ ] Verify arithmetic and history functionality.
-- [~] Task: Conductor - User Manual Verification 'Final Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Final Integration' (f7d13bb) (Protocol in workflow.md)
