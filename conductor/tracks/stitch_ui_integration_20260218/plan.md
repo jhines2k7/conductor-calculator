@@ -4,7 +4,7 @@
 - [x] Task: Extract Stitch HTML/CSS
     - [ ] Fetch the raw code for the 'Professional Blue Accent Calculator' screen.
     - [ ] Clean and prepare the code for local integration.
-- [ ] Task: Conductor - User Manual Verification 'Asset Prep' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Asset Prep' (Protocol in workflow.md)
 
 ## Phase 2: UI Overhaul
 - [ ] Task: Update index.html and style.css
